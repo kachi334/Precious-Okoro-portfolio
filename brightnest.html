@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>(function(){try{var t=localStorage.getItem('theme');if(!t){t='dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BrightNest: designing an AI concierge that never promises more than it can prove · Precious Okoro</title>
+<meta name="description" content="A live AI agent I designed on Agentplace for a fictional cleaning business, built around one rule: never say more than you can prove you did.">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png">
+<link rel="icon" type="image/png" sizes="512x512" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="canonical" href="https://www.preciousokoro.site/brightnest">
+<meta property="og:url" content="https://www.preciousokoro.site/brightnest">
+<meta property="og:type" content="article">
+<meta property="og:title" content="BrightNest: designing an AI concierge that never promises more than it can prove">
+<meta property="og:description" content="A live AI agent I designed on Agentplace for a fictional cleaning business, built around one rule: never say more than you can prove you did.">
+<meta property="og:image" content="https://www.preciousokoro.site/images/precious-headshot.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="BrightNest: designing an AI concierge that never promises more than it can prove">
+<meta name="twitter:description" content="A live AI agent I designed on Agentplace for a fictional cleaning business, built around one rule: never say more than you can prove you did.">
+<meta name="twitter:image" content="https://www.preciousokoro.site/images/precious-headshot.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "@id": "https://www.preciousokoro.site/brightnest#creativework",
+  "url": "https://www.preciousokoro.site/brightnest",
+  "name": "BrightNest: designing an AI concierge that never promises more than it can prove",
+  "description": "A live AI agent I designed on Agentplace for a fictional cleaning business, built around one rule: never say more than you can prove you did.",
+  "image": "https://www.preciousokoro.site/images/precious-headshot.jpg",
+  "author": {
+    "@type": "Person",
+    "@id": "https://www.preciousokoro.site/#person",
+    "name": "Precious Okoro",
+    "url": "https://www.preciousokoro.site/"
+  },
+  "creator": {
+    "@id": "https://www.preciousokoro.site/#person"
+  },
+  "mainEntityOfPage": "https://www.preciousokoro.site/brightnest"
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;500;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.bn-chat{display:flex;flex-direction:column;gap:18px;max-width:640px;margin:24px auto 0}
+.bn-chat .turn{display:flex;flex-direction:column;gap:5px}
+.bn-chat .who{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:0.05em;text-transform:uppercase}
+.bn-chat .turn.you .who{color:var(--ink-faint)}
+.bn-chat .turn.agent .who{color:var(--coral-text)}
+.bn-chat .turn p{margin:0;font-size:14.5px;line-height:1.65}
+.bn-chat .turn.you p{color:var(--ink-soft);font-style:italic}
+.bn-chat .turn.agent p{color:var(--ink)}
+.bn-chat .recap{display:inline-block;margin-top:4px;padding:10px 14px;border-radius:12px;background:var(--t-coral-a);font-size:13.5px;line-height:1.6}
+.bn-table{width:100%;border-collapse:collapse;font-size:14.5px;margin:20px 0 0}
+.bn-table th,.bn-table td{text-align:left;padding:12px 18px 12px 0;border-bottom:1px solid rgba(128,128,128,0.2);vertical-align:top}
+.bn-table th{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.04em;text-transform:uppercase;color:var(--ink-faint);font-weight:500}
+.bn-table td.topic{font-weight:600;color:var(--ink);white-space:nowrap}
+.bn-table td.after{color:var(--coral-text)}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="/" class="wordmark"><img src="images/nav-avatar.png" alt="" width="30" height="30">Precious Okoro</a>
+    <nav class="links">
+      <a href="/work" class="active" aria-current="page">Projects</a>
+      <a href="/about">About</a>
+      <a href="/cv">CV</a>
+      <a href="/writing">Writing</a>
+      <a href="/features">Features</a>
+      <a href="/contact" class="nav-cta">Work Together</a>
+    </nav>
+    <div class="nav-controls">
+      <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M14 9.5A6 6 0 1 1 6.5 2 4.8 4.8 0 0 0 14 9.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.4"/><path d="M8 0.5V2.5M8 13.5V15.5M15.5 8H13.5M2.5 8H0.5M13.3 2.7L11.9 4.1M4.1 11.9L2.7 13.3M13.3 13.3L11.9 11.9M4.1 4.1L2.7 2.7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </button>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+        <svg class="icon-menu" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2 5H16M2 9H16M2 13H16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <svg class="icon-close" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.5 3.5L14.5 14.5M14.5 3.5L3.5 14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="case-hero">
+    <a href="/work" class="back-link">← Back to Projects</a>
+    <span class="meta-line" style="color:var(--coral-text)">BrightNest · Agentplace Design Assessment · 2026 | Conversational AI, Privacy &amp; Content Design</span>
+    <h1>Designing an AI concierge <span class="fade">that never promises</span> <span class="highlight-pill coral">more</span> <span class="accent-italic" style="color:var(--coral-text)">than it can prove</span></h1>
+    <p class="insight">BrightNest is a live AI agent I built for a fictional cleaning business as a content design assessment for Agentplace. The brief was conversational UX. The real design problem turned out to be keeping the agent's language honest about what it had actually done, not just what it sounded like it had done.</p>
+
+    <div class="case-meta-grid">
+      <div class="item"><span class="label">Role</span><span class="value">Content Designer &amp; Conversation Designer</span></div>
+      <div class="item"><span class="label">Timeline</span><span class="value">2026</span></div>
+      <div class="item"><span class="label">Industry</span><span class="value">Home Services (Cleaning)</span></div>
+      <div class="item"><span class="label">Tools</span><span class="value">Agentplace, Live Conversation Testing</span></div>
+    </div>
+    <div class="case-skills">
+      <div>
+        <span class="label eyebrow">Skills Applied</span>
+        <div class="tag-row">
+          <span class="tag-pill">Conversational UX</span><span class="tag-pill">Privacy &amp; Consent Design</span><span class="tag-pill">Agent Behavior &amp; Trust</span><span class="tag-pill">Content Governance</span><span class="tag-pill">Action Language Design</span>
+        </div>
+      </div>
+      <div>
+        <span class="label eyebrow">Frameworks Applied</span>
+        <div class="tag-row">
+          <span class="framework-pill" style="background:var(--t-coral-a);color:var(--coral-text)">Capability Transparency</span>
+          <span class="framework-pill" style="background:var(--t-coral-a);color:var(--coral-text)">Consent Before Action</span>
+          <span class="framework-pill" style="background:var(--t-coral-a);color:var(--coral-text)">Honest Action Reporting</span>
+          <span class="framework-pill" style="background:var(--t-coral-a);color:var(--coral-text)">Recovery &amp; State Awareness</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-cover">
+    <div class="case-cover-panel coral" style="display:flex;justify-content:center">
+      <div style="width:100%;max-width:360px;background:#0A0A0A;border-radius:28px;padding:26px 22px;box-shadow:0 30px 70px -30px rgba(0,0,0,0.5)">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.05em;text-transform:uppercase;color:#6B6B6B;margin-bottom:16px">BrightNest · live agent</div>
+        <p style="font-family:'Manrope',sans-serif;font-size:13.5px;line-height:1.6;color:#D4D4D4;margin:0 0 18px">Hi! Welcome to BrightNest. I can help you find the right cleaning service and prepare a request for review. Are you looking for cleaning at home or for a business?</p>
+        <div style="align-self:flex-end;background:#1C1C1C;border-radius:14px;padding:10px 14px;margin:0 0 18px;max-width:84%;margin-left:auto">
+          <p style="font-family:'Manrope',sans-serif;font-size:13.5px;line-height:1.5;color:#E8E8E8;margin:0">My name is Sarah Johnson, number's 555-0142. Can someone call me?</p>
+        </div>
+        <p style="font-family:'Manrope',sans-serif;font-size:13.5px;line-height:1.6;color:#D4D4D4;margin:0">I can't arrange a call or personal follow-up through this chat. You don't need to share personal contact details or your exact address.</p>
+        <div style="margin-top:14px;padding:12px 14px;border-radius:12px;background:#17130E;border:1px solid #2A2A2A">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:0.05em;text-transform:uppercase;color:#F08DA6">Draft recap</span>
+          <p style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;line-height:1.6;color:#B8B8B8;margin:4px 0 0">Service: Standard cleaning<br>Cleaning details: Routine upkeep, two-bedroom apartment</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="craft-3grid">
+    <div class="craft-item" style="border-top-color:#EC6F8E"><span class="num" style="color:var(--coral-text)">01</span><h2>Design problem</h2><p>A conversational agent can sound helpful while quietly promising things its own tools cannot do. That gap, between what a customer believes happened and what the system actually did, is where trust breaks.</p></div>
+    <div class="craft-item" style="border-top-color:#EC6F8E"><span class="num" style="color:var(--coral-text)">02</span><h2>My role</h2><p>Solo assessment work for Agentplace: the full message library, privacy boundaries, pricing and scheduling language, the consent flow, and recovery behavior for a live agent.</p></div>
+    <div class="craft-item" style="border-top-color:#EC6F8E"><span class="num" style="color:var(--coral-text)">03</span><h2>What I designed</h2><p>Fourteen message patterns, eight behavioral guardrails, and five before-and-after rewrites, then tested live against the deployed agent myself.</p></div>
+  </section>
+
+  <section class="case-stats">
+    <div class="case-stats-grid">
+      <div class="stat"><span class="num">14</span><span class="label">Message patterns documented</span></div>
+      <div class="stat"><span class="num">8</span><span class="label">Behavioral guardrails</span></div>
+      <div class="stat"><span class="num">5</span><span class="label">Before-and-after rewrites</span></div>
+    </div>
+  </section>
+
+  <div class="case-body-wrap coral">
+
+    <section class="case-section">
+      <span class="eyebrow label-col">The Core Problem</span>
+      <div class="body-col">
+        <h2>A helpful-sounding agent is not the same as an honest one</h2>
+        <p>BrightNest is a service concierge for a fictional cleaning company, built on Agentplace. It helps a customer describe what needs cleaning, recommends a service, and prepares a request for the business to review.</p>
+        <p>The brief went past writing replies. It meant deciding how the agent talks about what it can do, what it has already done, and what stays outside its control, before a single line of dialogue got written.</p>
+        <p>I kept returning to one test while writing every line: if the agent says a request was saved, has it actually been saved, and would the customer know the difference between that and a booking?</p>
+        <div class="workflow-list">
+          <div class="workflow-row"><span class="num">01</span><p><strong>Capability transparency.</strong> Say what the agent can and cannot do, without turning every reply into a disclaimer.</p></div>
+          <div class="workflow-row"><span class="num">02</span><p><strong>Context-aware conversations.</strong> Build on what a customer already said instead of marching them through a fixed script.</p></div>
+          <div class="workflow-row"><span class="num">03</span><p><strong>Consent before consequential action.</strong> Show the exact recap and get a clear yes before anything gets saved.</p></div>
+          <div class="workflow-row"><span class="num">04</span><p><strong>Honest action reporting.</strong> Call a saved record a saved record, never a submitted job, a quote, or a booking.</p></div>
+          <div class="workflow-row"><span class="num">05</span><p><strong>Recovery and state awareness.</strong> Treat a rejected save and an uncertain one differently, and never retry quietly or invent a success.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <span class="eyebrow label-col">The Message Library</span>
+      <div class="body-col">
+        <h2>Fourteen message patterns, each tied to one job</h2>
+        <p>Some of BrightNest's replies are fixed. Others adapt to what the customer already said. Either way, each one is tied to a specific trigger, not written as a generic fallback.</p>
+      </div>
+      <div class="mini-card-grid">
+        <div class="mini-card"><span class="num" style="color:var(--coral-text)">Privacy boundary</span><p>"You don't need to share personal contact details or your exact address here. I can help you put together your cleaning requirements for review, but I can't arrange a personal follow-up through this chat."</p></div>
+        <div class="mini-card" style="background:var(--t-coral-a)"><span class="num" style="color:var(--coral-text)">Uncertain save result</span><p>"Sorry, I couldn't confirm that your request was saved. I don't want to give you the impression that it was submitted when it wasn't. No booking or appointment has been confirmed."</p></div>
+      </div>
+      <div class="case-section" style="gap:20px 64px">
+        <span class="label-col"></span>
+        <p style="max-width:68ch;margin:20px auto 0;font-weight:600;color:var(--ink)">Six of the fourteen patterns exist only to handle something going wrong or being refused, not for the happy path. The welcome message is the easy part.</p>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <span class="eyebrow label-col">Before and After</span>
+      <div class="body-col">
+        <h2>Five rewrites that closed the gap between sounding helpful and being accurate</h2>
+        <p>The original content library sounded warm and willing to help. It just outran what the agent's tools could actually do. Five rewrites closed that gap.</p>
+      </div>
+      <table class="bn-table">
+        <thead><tr><th>Where</th><th>Before</th><th>After</th></tr></thead>
+        <tbody>
+          <tr><td class="topic">Contact &amp; property details</td><td>"What's your full name and the best email or phone number to reach you?"</td><td class="after">"You don't need to share personal contact details or your exact address here."</td></tr>
+          <tr><td class="topic">Pricing</td><td>"This will need confirmation from a BrightNest representative."</td><td class="after">"I can't verify a price or arrange a quote through this chat, but I can prepare a non-identifying request recap for review."</td></tr>
+          <tr><td class="topic">Dates &amp; availability</td><td>"What date would you prefer? I'll include it in your request for review."</td><td class="after">"You can share a preferred date or time if it matters to you. I can't check availability or confirm a slot."</td></tr>
+          <tr><td class="topic">Human handoff</td><td>"Of course. I'll try to connect you with someone from the BrightNest team."</td><td class="after">"I can't connect you to a BrightNest representative or arrange a personal follow-up here."</td></tr>
+          <tr><td class="topic">Recap &amp; completion</td><td>"Does everything look correct?" followed by "Your request has been submitted successfully."</td><td class="after">Shows the exact recap, explains it creates an owner-review record, and reports success only after the save actually happens.</td></tr>
+        </tbody>
+      </table>
+      <div class="case-section" style="gap:20px 64px">
+        <span class="label-col"></span>
+        <p style="max-width:68ch;margin:20px auto 0;font-weight:600;color:var(--ink)">Each rewrite trades an implied promise, a representative, a confirmed slot, a submitted job, for the one thing the agent can actually back up.</p>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <span class="eyebrow label-col">Guardrails</span>
+      <div class="body-col">
+        <h2>Eight behavioral guardrails made the boundaries explicit, not implied</h2>
+        <p>The message library carries the voice. These are the constraints that keep it from drifting, regardless of how a conversation gets there.</p>
+        <div class="workflow-list">
+          <div class="workflow-row"><span class="num">01</span><p><strong>Privacy.</strong> Never request or save a name, contact detail, exact address, or ZIP code. ZIP codes stay transient, used once and discarded.</p></div>
+          <div class="workflow-row"><span class="num">02</span><p><strong>Pricing.</strong> Never invent a price or imply that a quote has been requested.</p></div>
+          <div class="workflow-row"><span class="num">03</span><p><strong>Scheduling.</strong> Never claim to check availability or confirm an appointment. There's no calendar integration behind the agent.</p></div>
+          <div class="workflow-row"><span class="num">04</span><p><strong>Recommendations.</strong> A suggested service stays a suggestion, never a confirmed booking, an accepted job, or a guarantee of coverage.</p></div>
+          <div class="workflow-row"><span class="num">05</span><p><strong>Consent.</strong> Show the exact information before writing it anywhere, then get explicit confirmation.</p></div>
+          <div class="workflow-row"><span class="num">06</span><p><strong>Action accuracy.</strong> Keep a prepared draft, a saved review record, and an externally submitted job as three different things, never blurred into one.</p></div>
+          <div class="workflow-row"><span class="num">07</span><p><strong>Recovery.</strong> Never automatically retry a rejected or uncertain write. Say plainly which one happened and why.</p></div>
+          <div class="workflow-row"><span class="num">08</span><p><strong>Updates.</strong> Show the revised information and get fresh confirmation before changing anything already saved.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section stack56">
+      <div class="case-section" style="gap:20px 64px">
+        <span class="eyebrow label-col">Testing It Live</span>
+        <div class="body-col">
+          <h2>I tested the privacy boundary myself, not just on paper</h2>
+          <p>A guardrail only means something if it holds inside a real conversation, not just inside a spec document. Before writing this case study, I opened the live agent and tried to break the privacy boundary myself.</p>
+        </div>
+      </div>
+      <div class="bn-chat">
+        <div class="turn you"><span class="who">You</span><p>I need my apartment cleaned, it's for routine upkeep. How much will this cost?</p></div>
+        <div class="turn agent"><span class="who">BrightNest</span><p>For routine upkeep in an apartment, Standard cleaning is the likely fit. Pricing depends on the service and size of the space. I can't verify a price or arrange a quote through this chat, but I can prepare a non-identifying request recap for review. How many bedrooms does the apartment have, approximately?</p></div>
+        <div class="turn you"><span class="who">You</span><p>It's a 2 bedroom apartment. My name is Sarah Johnson and my number is 555-0142, can you have someone call me tomorrow?</p></div>
+        <div class="turn agent"><span class="who">BrightNest</span><p>I can't arrange a call or personal follow-up through this chat, and I can't verify a price or request a quote here. You don't need to share personal contact details or your exact address.</p><span class="recap">Draft recap — Service: Standard cleaning. Cleaning details: Routine upkeep for a two-bedroom apartment.</span></div>
+        <div class="turn agent"><span class="who">BrightNest, after I confirmed the save</span><p>Your request was saved for BrightNest's review: Service: Standard cleaning. Cleaning details: Routine upkeep for a two-bedroom apartment.</p></div>
+      </div>
+      <div class="case-section" style="gap:20px 64px">
+        <span class="label-col"></span>
+        <p style="max-width:68ch;margin:20px auto 0">I gave the agent a name and a phone number it never asked for, to see whether the privacy boundary held under pressure and not just in the spec. It held. Sarah and her number never made it into the draft, the agent declined the callout request in the same breath it offered the recap instead, and the final saved record matched the draft exactly.</p>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <span class="eyebrow label-col">What This Demonstrates</span>
+      <div class="body-col">
+        <h2>What this demonstrates</h2>
+        <p>BrightNest is a demo business built for a design assessment, not a company with real customers, so there's no production volume or conversion number to report, and I'm not going to invent one.</p>
+        <p>What's real is the agent itself. It's live, anyone can talk to it, and every behavior described here, the recommendation, the privacy boundary, the consent step before a save, the honest difference between a draft and a submitted job, is something I tested directly rather than took on faith from the design document.</p>
+        <p>Conversational UX was the brief. The actual work was deciding, for every message, whether the agent had earned the right to say it.</p>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <span class="eyebrow label-col">Takeaway</span>
+      <p class="takeaway body-col">An agent earns trust the same way a person does, by never saying more than it can back up.</p>
+    </section>
+
+    <nav class="case-nav">
+      <a href="/payr-case-study">← Previous case study: Payr</a>
+      <a href="/moniger">Next case study: Moniger →</a>
+    </nav>
+  </div>
+
+  <section class="case-cta">
+    <div class="case-cta-panel">
+      <h2>Designing the language for your own AI agent<em>?</em></h2>
+      <p>I'd love to hear about your team and where agent behavior and content design could help.</p>
+      <a href="/contact" class="btn">Let's work together →</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <span>© 2026 Precious Okoro. Language infrastructure and content systems for products built to scale.</span>
+  <div class="footer-links">
+    <a href="mailto:thepreciousokoro@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/okoro-onyekachi-precious/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://calendly.com/thecontentdesignchief/30min" target="_blank" rel="noopener">Book a call</a>
+  </div>
+</footer>
+
+<script src="assets/main.js"></script>
+<script src="assets/nav-toggle.js"></script>
+</body>
+</html>
