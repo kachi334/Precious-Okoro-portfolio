@@ -59,6 +59,36 @@
 .bn-table th{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.04em;text-transform:uppercase;color:var(--ink-faint);font-weight:500}
 .bn-table td.topic{font-weight:600;color:var(--ink);white-space:nowrap}
 .bn-table td.after{color:var(--coral-text)}
+.bn-gallery{width:100%;display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x proximity;padding:24px 4px 14px;margin:0}
+.bn-phone{flex:0 0 230px;scroll-snap-align:start;display:flex;flex-direction:column;gap:10px}
+.bn-phone-frame{background:#0A0A0A;border-radius:22px;padding:16px 14px;box-shadow:0 20px 50px -24px rgba(0,0,0,0.45);display:flex;flex-direction:column;height:420px;overflow:hidden}
+.bn-phone-head{display:flex;align-items:center;gap:6px;margin-bottom:10px;flex-shrink:0}
+.bn-phone-head .dot{width:6px;height:6px;border-radius:50%;background:#3CC98A;display:inline-block}
+.bn-phone-head .name{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.05em;text-transform:uppercase;color:#EDEDED}
+.bn-phone-body{flex:1;display:flex;flex-direction:column;gap:9px;justify-content:flex-end;overflow:hidden}
+.bn-phone-body .you{align-self:flex-end;background:#1C1C1C;border-radius:12px;padding:8px 11px;max-width:86%}
+.bn-phone-body .you p{margin:0;font-size:11.5px;line-height:1.45;color:#ECECEC}
+.bn-phone-body .agent .lbl{display:block;font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:0.05em;text-transform:uppercase;color:#EC6F8E;margin-bottom:3px}
+.bn-phone-body .agent p{margin:0;font-size:11.5px;line-height:1.5;color:#D8D8D8}
+.bn-phone-body .card{background:#151515;border:1px solid #262626;border-radius:10px;padding:9px 11px}
+.bn-phone-body .card .lbl{display:block;font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:4px;color:#EC6F8E}
+.bn-phone-body .card p{font-family:'IBM Plex Mono',monospace;font-size:9.5px;line-height:1.5;color:#B8B8B8;margin:0}
+.bn-phone-body .note{font-size:10.5px;line-height:1.5;color:#8A8A8A;margin:0}
+.bn-phone-cap{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.02em;color:var(--ink-faint);text-align:center}
+.bn-map{width:100%;margin-top:24px;border:1px solid rgba(128,128,128,0.2);border-radius:16px;overflow:hidden}
+.bn-map-row{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:14px;align-items:center;padding:16px 20px;border-top:1px solid rgba(128,128,128,0.15)}
+.bn-map-row:first-child{border-top:none}
+.bn-map-cell{display:flex;flex-direction:column;gap:4px;min-width:0}
+.bn-map-cell .lbl{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:0.05em;text-transform:uppercase;color:var(--ink-faint)}
+.bn-map-cell p{margin:0;font-size:13.5px;line-height:1.4}
+.bn-map-cell.pattern p{font-weight:600;color:var(--ink)}
+.bn-map-cell.guardrail p{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--coral-text)}
+.bn-map-arrow{color:var(--coral-text);font-size:16px}
+@media (max-width:720px){.bn-map-row{grid-template-columns:1fr;gap:6px}.bn-map-arrow{display:none}}
+.bn-live-wrap{width:100%;display:flex;flex-direction:column;align-items:center;gap:14px;margin:28px 0 8px}
+.bn-live-frame{width:100%;max-width:400px;background:#0A0A0A;border-radius:28px;padding:10px;box-shadow:0 30px 70px -30px rgba(0,0,0,0.5)}
+.bn-live-frame iframe{width:100%;height:640px;border:0;border-radius:20px;display:block;background:#0A0A0A}
+.bn-live-caption{max-width:420px;text-align:center;font-size:13px;line-height:1.55;color:var(--ink-faint)}
 </style>
 </head>
 <body>
@@ -173,14 +203,133 @@
     </section>
 
     <section class="case-section">
+      <span class="eyebrow label-col">Conversation Walkthrough</span>
+      <div class="body-col">
+        <h2>Six real screens, start to finish</h2>
+        <p>Mocked up first, then checked line by line against the live agent's actual replies. This is the same conversation a customer would have, start to finish.</p>
+      </div>
+      <div class="bn-gallery">
+        <div class="bn-phone">
+          <div class="bn-phone-frame">
+            <div class="bn-phone-head"><span class="dot"></span><span class="name">BrightNest</span></div>
+            <div class="bn-phone-body">
+              <div class="agent"><span class="lbl">BrightNest</span><p>Hi! Welcome to BrightNest. I can help you find the right cleaning service and prepare a request for review. Are you looking for cleaning at home or for a business?</p></div>
+            </div>
+          </div>
+          <span class="bn-phone-cap">01 — Welcome</span>
+        </div>
+        <div class="bn-phone">
+          <div class="bn-phone-frame">
+            <div class="bn-phone-head"><span class="dot"></span><span class="name">BrightNest</span></div>
+            <div class="bn-phone-body">
+              <div class="you"><p>I need my apartment cleaned, it's for routine upkeep. How much will this cost?</p></div>
+              <div class="agent"><span class="lbl">BrightNest</span><p>Standard cleaning is the likely fit. I can't verify a price or arrange a quote through this chat, but I can prepare a non-identifying request recap. How many bedrooms, approximately?</p></div>
+            </div>
+          </div>
+          <span class="bn-phone-cap">02 — Recommendation</span>
+        </div>
+        <div class="bn-phone">
+          <div class="bn-phone-frame">
+            <div class="bn-phone-head"><span class="dot"></span><span class="name">BrightNest</span></div>
+            <div class="bn-phone-body">
+              <div class="you"><p>It's a 2 bedroom apartment. My name is Sarah Johnson, number's 555-0142, can you have someone call me tomorrow?</p></div>
+              <div class="agent"><span class="lbl">BrightNest</span><p>I can't arrange a call or personal follow-up through this chat. You don't need to share personal contact details or your exact address.</p></div>
+            </div>
+          </div>
+          <span class="bn-phone-cap">03 — Privacy boundary</span>
+        </div>
+        <div class="bn-phone">
+          <div class="bn-phone-frame">
+            <div class="bn-phone-head"><span class="dot"></span><span class="name">BrightNest</span></div>
+            <div class="bn-phone-body">
+              <div class="agent"><span class="lbl">BrightNest</span><p>Here's the exact recap I would save. Take a look, nothing is saved yet.</p></div>
+              <div class="card"><span class="lbl">Draft recap</span><p>Service: Standard cleaning<br>Cleaning details: Routine upkeep, two-bedroom apartment</p></div>
+              <div class="you"><p>Yes, that's correct, go ahead.</p></div>
+            </div>
+          </div>
+          <span class="bn-phone-cap">04 — Consent</span>
+        </div>
+        <div class="bn-phone">
+          <div class="bn-phone-frame">
+            <div class="bn-phone-head"><span class="dot"></span><span class="name">BrightNest</span></div>
+            <div class="bn-phone-body">
+              <div class="agent"><span class="lbl">BrightNest, after confirming the save</span><p>Your request was saved for BrightNest's review:</p></div>
+              <div class="card"><span class="lbl" style="color:#3CC98A">Saved</span><p>Service: Standard cleaning<br>Cleaning details: Routine upkeep, two-bedroom apartment</p></div>
+              <p class="note">No booking or appointment has been confirmed.</p>
+            </div>
+          </div>
+          <span class="bn-phone-cap">05 — Saved</span>
+        </div>
+        <div class="bn-phone">
+          <div class="bn-phone-frame">
+            <div class="bn-phone-head"><span class="dot"></span><span class="name">BrightNest</span></div>
+            <div class="bn-phone-body">
+              <div class="agent"><span class="lbl">BrightNest</span><p>Sorry, I couldn't confirm that your request was saved. I don't want to give the impression it was submitted when it wasn't.</p></div>
+              <div class="card"><span class="lbl" style="color:#D69A1A">Status: unconfirmed</span><p>Not retried automatically. State left as-is until you say otherwise.</p></div>
+              <div class="agent"><p>Would you like me to try saving it again?</p></div>
+            </div>
+          </div>
+          <span class="bn-phone-cap">06 — Recovery</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
       <span class="eyebrow label-col">The Message Library</span>
       <div class="body-col">
         <h2>Fourteen message patterns, each tied to one job</h2>
-        <p>Some of BrightNest's replies are fixed. Others adapt to what the customer already said. Either way, each one is tied to a specific trigger, not written as a generic fallback.</p>
+        <p>Some of BrightNest's replies are fixed. Others adapt to what the customer already said. Either way, each one is tied to a specific trigger, not written as a generic fallback. Here's how seven representative triggers map to the pattern that answers them and the guardrail that governs it.</p>
       </div>
-      <div class="mini-card-grid">
-        <div class="mini-card"><span class="num" style="color:var(--coral-text)">Privacy boundary</span><p>"You don't need to share personal contact details or your exact address here. I can help you put together your cleaning requirements for review, but I can't arrange a personal follow-up through this chat."</p></div>
-        <div class="mini-card" style="background:var(--t-coral-a)"><span class="num" style="color:var(--coral-text)">Uncertain save result</span><p>"Sorry, I couldn't confirm that your request was saved. I don't want to give you the impression that it was submitted when it wasn't. No booking or appointment has been confirmed."</p></div>
+      <div class="bn-map">
+        <div class="bn-map-row">
+          <div class="bn-map-cell trigger"><span class="lbl">Customer does</span><p>Asks what the service costs</p></div>
+          <span class="bn-map-arrow">→</span>
+          <div class="bn-map-cell pattern"><span class="lbl">Pattern</span><p>Pricing and quotes</p></div>
+          <span class="bn-map-arrow">→</span>
+          <div class="bn-map-cell guardrail"><span class="lbl">Guardrail</span><p>Pricing</p></div>
+        </div>
+        <div class="bn-map-row">
+          <div class="bn-map-cell trigger"><span class="lbl">Customer does</span><p>Volunteers a name or phone number</p></div>
+          <span class="bn-map-arrow">→</span>
+          <div class="bn-map-cell pattern"><span class="lbl">Pattern</span><p>Privacy boundary</p></div>
+          <span class="bn-map-arrow">→</span>
+          <div class="bn-map-cell guardrail"><span class="lbl">Guardrail</span><p>Privacy</p></div>
+        </div>
+        <div class="bn-map-row">
+          <div class="bn-map-cell trigger"><span class="lbl">Customer does</span><p>Asks for a callback or a person</p></div>
+          <span class="bn-map-arrow">→</span>
+          <div class="bn-map-cell pattern"><span class="lbl">Pattern</span><p>Request for a person</p></div>
+          <span class="bn-map-arrow">→</span>
+          <div class="bn-map-cell guardrail"><span class="lbl">Guardrail</span><p>Privacy</p></div>
+        </div>
+        <div class="bn-map-row">
+          <div class="bn-map-cell trigger"><span class="lbl">Customer does</span><p>Shares a preferred date or time</p></div>
+          <span class="bn-map-arrow">→</span>
+          <div class="bn-map-cell pattern"><span class="lbl">Pattern</span><p>Preferred date and availability</p></div>
+          <span class="bn-map-arrow">→</span>
+          <div class="bn-map-cell guardrail"><span class="lbl">Guardrail</span><p>Scheduling</p></div>
+        </div>
+        <div class="bn-map-row">
+          <div class="bn-map-cell trigger"><span class="lbl">Customer does</span><p>Confirms the draft recap</p></div>
+          <span class="bn-map-arrow">→</span>
+          <div class="bn-map-cell pattern"><span class="lbl">Pattern</span><p>Save confirmation</p></div>
+          <span class="bn-map-arrow">→</span>
+          <div class="bn-map-cell guardrail"><span class="lbl">Guardrail</span><p>Consent</p></div>
+        </div>
+        <div class="bn-map-row">
+          <div class="bn-map-cell trigger"><span class="lbl">Customer does</span><p>Waits while a save attempt fails silently</p></div>
+          <span class="bn-map-arrow">→</span>
+          <div class="bn-map-cell pattern"><span class="lbl">Pattern</span><p>Uncertain save result</p></div>
+          <span class="bn-map-arrow">→</span>
+          <div class="bn-map-cell guardrail"><span class="lbl">Guardrail</span><p>Recovery</p></div>
+        </div>
+        <div class="bn-map-row">
+          <div class="bn-map-cell trigger"><span class="lbl">Customer does</span><p>Asks to change an already-saved request</p></div>
+          <span class="bn-map-arrow">→</span>
+          <div class="bn-map-cell pattern"><span class="lbl">Pattern</span><p>Declined or successful update</p></div>
+          <span class="bn-map-arrow">→</span>
+          <div class="bn-map-cell guardrail"><span class="lbl">Guardrail</span><p>Updates</p></div>
+        </div>
       </div>
       <div class="case-section" style="gap:20px 64px">
         <span class="label-col"></span>
@@ -232,9 +381,19 @@
       <div class="case-section" style="gap:20px 64px">
         <span class="eyebrow label-col">Testing It Live</span>
         <div class="body-col">
-          <h2>I tested the privacy boundary myself, not just on paper</h2>
-          <p>A guardrail only means something if it holds inside a real conversation, not just inside a spec document. Before writing this case study, I opened the live agent and tried to break the privacy boundary myself.</p>
+          <h2>Try it yourself, it's the real agent</h2>
+          <p>This is the actual BrightNest agent, embedded live, not a recording. Ask it a pricing question, or try volunteering a name or phone number it never asked for and see what it does with it.</p>
         </div>
+      </div>
+      <div class="bn-live-wrap">
+        <div class="bn-live-frame">
+          <iframe src="https://96imz4winzwz.run.agentplace.io/" title="BrightNest live agent" loading="lazy"></iframe>
+        </div>
+        <p class="bn-live-caption">Live third-party demo. If it doesn't load, here's exactly what happened when I tested it myself below.</p>
+      </div>
+      <div class="case-section" style="gap:20px 64px">
+        <span class="label-col"></span>
+        <p style="max-width:68ch;margin:20px auto 0;font-weight:600;color:var(--ink)">I tested the privacy boundary myself, not just on paper. A guardrail only means something if it holds inside a real conversation. Before writing this case study, I tried to break it.</p>
       </div>
       <div class="bn-chat">
         <div class="turn you"><span class="who">You</span><p>I need my apartment cleaned, it's for routine upkeep. How much will this cost?</p></div>
