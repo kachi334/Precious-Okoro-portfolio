@@ -50,3 +50,19 @@ background:conic-gradient(from 90deg at 46% -34%,transparent 22deg,#f5821f 40deg
 .prose .note{font-size:15px;color:var(--mu)}
 .prose pre{margin:28px 0 0;max-width:none;padding:22px 24px;overflow-x:auto;background:#1d1c1a;color:#f4efe1;font:15px/1.6 ui-monospace,Menlo,Consolas,monospace}.prose code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}.prose pre code{font-size:1em}
 @media print{header nav,header button,footer,iframe{display:none!important}}
+
+/* mentorship */
+html{scroll-behavior:smooth}#apply,#levels{scroll-margin-top:32px}
+.mb:hover{outline:3px solid var(--fg);outline-offset:3px}
+.mk{padding:0;list-style:none;max-width:660px;font-size:17px;line-height:1.55}.mk li{position:relative;padding:7px 0 7px 26px}.mk li:before{content:'';position:absolute;left:0;top:15px;width:10px;height:10px;background:currentColor}.mk strong{font-weight:650}
+.lyr .ly{margin-left:calc(var(--i)*22px);margin-top:-6px}.lyr .ly:first-child{margin-top:0}
+.qa{border-top:1px solid var(--ln)}.qa summary{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:44px;padding:16px 0;cursor:pointer;list-style:none;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:20px;line-height:1.3;letter-spacing:-.02em}
+.qa summary::-webkit-details-marker{display:none}.qa summary:after{content:'+';flex:none;width:22px;text-align:center;font-size:28px;line-height:1;font-weight:500}.qa[open] summary:after{content:'\2212'}
+.qa p{margin:0 0 22px;max-width:640px;font-size:17px;line-height:1.65}.qa summary:focus-visible{outline:4px solid #a855d4;outline-offset:2px}
+.ch{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cur label{display:inline-flex;cursor:pointer}.cur input{position:absolute;opacity:0}.cur span{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:2px solid var(--fg);font-size:17px;font-weight:600}.cur label+label span{border-left:0}.cur input:checked+span{background:var(--fg);color:var(--bg)}.cur input:focus-visible+span{outline:4px solid #a855d4;outline-offset:3px}
+.pr p{margin:0;font-size:18px;line-height:1.4}.pr strong{display:block;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:46px;line-height:1.05;letter-spacing:-.035em}
+.lvls:has([value=ngn]:checked) .usd,.lvls:has([value=usd]:checked) .ngn{display:none}
+@container (max-width:760px){.ch{grid-template-columns:1fr 1fr}.lyr .ly{margin-left:calc(var(--i)*7px)}}
+@container (max-width:420px){.ch{gap:10px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

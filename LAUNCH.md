@@ -4,7 +4,7 @@ Goal: replace the current live site at https://www.preciousokoro.site with this 
 
 ## 1. Check it locally
 - Run the site and give Precious the localhost link.
-- Confirm all 27 pages load, with no broken images, links, or redirects.
+- Confirm all 28 pages load, with no broken images, links, or redirects.
 - Fix anything broken and say what changed. Don't redesign pages or rewrite copy.
 
 ## 2. Find the current live site
@@ -22,7 +22,7 @@ Goal: replace the current live site at https://www.preciousokoro.site with this 
 - Check every page at phone and desktop width, in dark and light mode. The site opens in dark mode.
 - Try the Payr, BrightNest, and Voxra prototypes, and the embedded BrightNest agent.
 - Check that these old addresses land on the right new page: /moniger, /fasttrackux, /brightnest, /payr-case-study, /voxra, /beacon, /northwatch, /features, /content-practice, and /samples/stripe-vs-adyen.
-- Don't submit the contact form. It sends a real message. Precious will test it.
+- Don't submit the contact form or the mentorship form. They send real messages. Precious will test them.
 - Give a short list of what passed and what didn't.
 
 ## 5. Stop and wait

@@ -15,8 +15,9 @@ The new version of Precious Okoro's portfolio. Plain HTML, CSS, and one small sc
 - The header and footer are repeated in every page. Change them in all of them.
 
 ## Structure
-- Menu: Work, Writing, About, Contact. Footer: CV, Speaking, Editorial, LinkedIn, Substack, Contra.
+- Menu: Work, Writing, About, Contact. Footer: CV, Speaking, Mentorship, Editorial, LinkedIn, Substack, Contra.
 - Case studies: `/work/<name>`. Editorial pieces: `/work/editorial/<slug>`. Essays: `/writing/<slug>`.
+- `/mentorship` sells the one-to-one mentorship. Its copy comes from Precious's "Mentorship Sales Page Copy" doc, in British spelling, so leave the wording alone. `public/js/mentorship.js` picks naira or dollar prices by time zone and carries the chosen level into the form.
 - A new page also goes in `public/sitemap.xml`.
 
 ## Taxonomy
@@ -38,4 +39,4 @@ Pitch black, with fine grain (`images/noise.webp`) and a soft glow in the brand 
 1. Use the existing Vercel project so the domain and history stay. The live site is static and served from its project root. This one is served from `public/`, which `vercel.json` sets.
 2. Deploy a preview first and share the link with Precious.
 3. On the preview, check a few old addresses such as `/moniger`, `/payr-case-study`, `/features`, and `/samples/stripe-vs-adyen`.
-4. The contact form posts to Formspree and sends a real message, even from localhost.
+4. The contact form posts to Formspree and sends a real message, even from localhost. The mentorship form does too.
