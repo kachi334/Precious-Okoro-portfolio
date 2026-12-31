@@ -1,9 +1,61 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": null,
+  "installCommand": null,
+  "framework": null,
+  "outputDirectory": "public",
   "cleanUrls": true,
   "trailingSlash": false,
-  "buildCommand": "node scripts/build-writing.mjs",
-  "outputDirectory": "public",
   "redirects": [
-    { "source": "/content-writing", "destination": "/content-practice", "permanent": true }
+    {
+      "source": "/moniger",
+      "destination": "/work/moniger",
+      "permanent": true
+    },
+    {
+      "source": "/fasttrackux",
+      "destination": "/work/fasttrackux",
+      "permanent": true
+    },
+    {
+      "source": "/brightnest",
+      "destination": "/work/brightnest",
+      "permanent": true
+    },
+    {
+      "source": "/payr-case-study",
+      "destination": "/work/payr",
+      "permanent": true
+    },
+    {
+      "source": "/voxra",
+      "destination": "/work/voxra",
+      "permanent": true
+    },
+    {
+      "source": "/beacon",
+      "destination": "/work/beacon",
+      "permanent": true
+    },
+    {
+      "source": "/northwatch",
+      "destination": "/work/northwatch",
+      "permanent": true
+    },
+    {
+      "source": "/content-practice",
+      "destination": "/work/editorial",
+      "permanent": true
+    },
+    {
+      "source": "/features",
+      "destination": "/speaking",
+      "permanent": true
+    },
+    {
+      "source": "/samples/:slug",
+      "destination": "/work/editorial/:slug",
+      "permanent": true
+    }
   ]
 }

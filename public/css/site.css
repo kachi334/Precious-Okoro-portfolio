@@ -1,0 +1,52 @@
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/bricolage-grotesque-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/bricolage-grotesque-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/instrument-sans-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/instrument-sans-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/instrument-serif-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/instrument-serif-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+
+:root{--bg:#fffaf0;--fg:#141414;--mu:#5c564c;--ln:#d8cfba;--pen:#c2361a;color-scheme:light}
+[data-theme=dark]{--bg:#000;--fg:#f4efe1;--mu:#b3ab9c;--ln:#35322d;--pen:#ff8a6b;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:'Instrument Sans',system-ui,sans-serif;font-weight:500;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,blockquote{text-wrap:pretty}
+button,input,textarea{font:inherit}button{cursor:pointer}
+a{color:var(--fg)}a:hover{text-decoration-thickness:4px!important}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:4px solid #a855d4;outline-offset:4px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;z-index:9;padding:12px 16px;background:#141414;color:#fffaf0}
+.vout{display:none}
+.grain{background-image:url(/images/grain.webp);background-size:256px}
+.pb{font-family:"Instrument Sans",sans-serif;cursor:pointer;text-align:center}
+.pb:active{transform:scale(.97)}
+@container (max-width:640px){.vin{display:none!important}.vout{display:block;padding-bottom:70px!important;text-align:center}.vb{height:26px!important;padding:0 14px!important;font-size:12px!important}.vb strong{font-size:13px!important}.vl,.vr{padding:10px 14px!important;flex-basis:100%!important}.rv .vl,.nr .vr{display:none!important}.vd{font-size:20px!important}.vt{font-size:12px!important;padding:2px 7px!important}.v1{margin-top:7px!important;font-size:12px!important}.v2{font-size:13px!important}.v3{margin:8px 0 4px!important;font-size:12px!important}.v4{padding:7px 9px!important;font-size:14px!important}.yr{flex:1 0 100%}.vw{margin-left:-14px!important;margin-right:-14px!important}}
+@media (prefers-reduced-motion:no-preference){.pb{transition:transform .15s,background-color .2s}}
+.al{padding-left:56px}@container (max-width:948px){.al{padding-left:0}}@container (max-width:740px){.sty>img{order:2}}
+.og{grid-template-columns:1.15fr 1fr 1.15fr;grid-template-rows:228px 228px}
+.o1{grid-column:1;grid-row:1/3}.o2{grid-column:2;grid-row:1}.o3{grid-column:2;grid-row:2}.o4{grid-column:3;grid-row:1/3}
+.ab{grid-template-columns:1.5fr 1fr;grid-template-rows:262px 262px}.ab img:first-child{grid-row:1/3}
+input,textarea{accent-color:#f5821f}
+@container (max-width:640px){.og{grid-template-columns:1fr 1fr;grid-template-rows:290px 165px}.o1{grid-column:1;grid-row:1}.o4{grid-column:2;grid-row:1}.o2{grid-column:1;grid-row:2}.o3{grid-column:2;grid-row:2}.ab{grid-template-columns:1fr 1fr;grid-template-rows:380px 240px}.ab img:first-child{grid-column:1/3;grid-row:1}.nv{order:3;width:100%;justify-content:space-between}}
+@container (max-width:640px){.ct{min-width:0!important}.ct thead{display:none}.ct tr{display:block;padding:16px 0;border-bottom:1px solid rgba(140,130,110,.4)}.ct tr:first-child{border-top:1px solid rgba(140,130,110,.4)}.ct td{display:block;border:0!important;padding:0!important}.ct td+td{margin-top:8px}.ct td+td:before{content:attr(data-l);display:block;font-size:15px;color:var(--mu)}}
+/* dark mode: pitch black, fine grain, and a glow in the brand colors at the top */
+[data-theme=dark] .page{position:relative;isolation:isolate}
+[data-theme=dark] .page::before{content:'';position:absolute;z-index:-1;left:-15%;right:-15%;top:-140px;height:980px;opacity:.3;filter:blur(46px);
+background:conic-gradient(from 90deg at 46% -34%,transparent 22deg,#f5821f 40deg,transparent 55deg,#ffc23d 66deg,transparent 78deg,#0b5d2e 90deg,transparent 99deg,#5cc4f2 112deg,transparent 126deg,#7a22a3 139deg,transparent 156deg);
+-webkit-mask-image:linear-gradient(#000 12%,transparent 88%);mask-image:linear-gradient(#000 12%,transparent 88%)}
+[data-theme=dark] .page::after{content:'';position:absolute;z-index:-1;inset:0;pointer-events:none;background:url(/images/noise.webp) 0 0/300px}
+/* essays and editorial pieces */
+.prose{box-sizing:border-box;max-width:796px;margin:44px auto 0;padding:0 24px;font-size:18px;line-height:1.7;overflow-wrap:break-word}
+.prose>*{max-width:660px}
+.prose p{margin:18px 0 0}.prose h2,.prose h3,.prose h4{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;letter-spacing:-.025em;line-height:1.2;scroll-margin-top:24px}
+.prose h2{margin:72px 0 0;font-size:30px}.prose h3{margin:48px 0 0;font-size:23px}.prose h4{margin:32px 0 0;font-size:19px}
+.prose h2+h3{margin-top:28px}
+.prose strong,.prose b{font-weight:650}
+.prose a{text-decoration:underline;text-decoration-color:#f5821f;text-decoration-thickness:2px;text-underline-offset:4px}
+.prose ul,.prose ol{margin:18px 0 0;padding:0 0 0 24px}.prose li{margin-top:8px;padding-left:4px}.prose li>p{margin:0}
+.prose blockquote{margin:32px 0 0;padding:22px 26px 24px;background:#f4efe1;color:#141414}.prose blockquote a{color:#141414}.prose blockquote>p:first-child{margin-top:0}
+.prose figure{margin:44px 0 0;max-width:none}.prose figure img{display:block;width:100%;height:auto}.prose figure+*{margin-top:32px}.prose figure+h2{margin-top:72px}.prose figcaption{margin-top:10px;font-size:15px;line-height:1.5;color:var(--mu)}
+.prose .box{margin:36px 0 0;padding:24px 28px 26px;background:#f4efe1;color:#141414}.prose .box a{color:#141414}.prose .boxt{margin:0;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:20px;letter-spacing:-.02em}
+.prose .tw{margin:32px 0 0;max-width:none;overflow-x:auto}.prose table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.5}
+.prose th{padding:0 16px 11px 0;text-align:left;vertical-align:bottom;font-size:15px;font-weight:600;color:var(--mu);border-bottom:1px solid var(--ln)}
+.prose td{padding:13px 16px 13px 0;vertical-align:top;border-bottom:1px solid var(--ln)}.prose td:first-child{font-weight:600}
+.prose .note{font-size:15px;color:var(--mu)}
+.prose pre{margin:28px 0 0;max-width:none;padding:22px 24px;overflow-x:auto;background:#1d1c1a;color:#f4efe1;font:15px/1.6 ui-monospace,Menlo,Consolas,monospace}.prose code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}.prose pre code{font-size:1em}
+@media print{header nav,header button,footer,iframe{display:none!important}}
