@@ -2,13 +2,14 @@
 // HTML says what to update: data-on="name" (click), data-t="name" (text), data-b-style="..." (attribute with {{name}} slots).
 (() => {
 const root = document.documentElement;
-const s = {dark: root.dataset.theme === 'dark', p: 'Ask', undo: false, pick: '', a: '', b: '', hand: '', cap: 1000, bn: 2, v: 0, rev: true};
+const s = {dark: root.dataset.theme === 'dark', nav: false, p: 'Ask', undo: false, pick: '', a: '', b: '', hand: '', cap: 1000, bn: 2, v: 0, rev: true};
 const values = () => {
 const set = (o) => () => { Object.assign(s, o); draw(); }, on = (b, v) => b ? (v || 'block') : 'none';
 const T = {"light": {"bg": "#fffaf0", "fg": "#141414", "mu": "#5c564c", "ln": "#d8cfba", "pen": "#c2361a"}, "dark": {"bg": "#141414", "fg": "#f4efe1", "mu": "#b3ab9c", "ln": "#3a3732", "pen": "#ff8a6b"}}, t = s.dark ? T.dark : T.light;
 const D = [["We are sorry your purchase is outside the refund window.","RECOVERY-002","Apologizes for the policy, not the outcome.","I’m sorry I can’t give you a refund."],["Your payment will always go through instantly.","TRUST-001","Makes an absolute performance claim.","Most payments arrive within a few seconds."],["Completion of your verification is required.","CLARITY-001","Uses a noun where a concrete verb is more direct.","Verify your identity to continue."]];
 const N = ["Ask what it costs","Share a name and number","See the recap","Confirm the recap","Start again"], d = D[s.v];
 const out = {...t, sun: on(s.dark), moon: on(!s.dark), label: s.dark ? 'Switch to light mode' : 'Switch to dark mode', flip: set({dark: !s.dark}),
+navCls: s.nav ? 'nv open' : 'nv', navLabel: s.nav ? 'Close menu' : 'Open menu', navExpanded: s.nav ? 'true' : 'false', menuIcon: on(!s.nav), closeIcon: on(s.nav), navToggle: set({nav: !s.nav}),
 pUndoBtn: on(!s.undo), pUndone: on(s.undo), pUndo: set({undo: true}), pChoose: on(!s.pick), pChosen: on(s.pick), pPick: s.pick, pA: s.a, pB: s.b,
 pSplit: set({pick: 'Split it $400 each', a: '+$400', b: '+$400'}), pFund: set({pick: 'Put all in Emergency Fund', a: '+$800', b: '$0'}), pTrip: set({pick: 'Put all in Lagos trip', a: '$0', b: '+$800'}),
 pHBtn: on(!s.hand), pHDone: on(s.hand), pHPick: s.hand, pAdv: set({hand: 'Connect me to an advisor'}), pHold: set({hand: 'Hold it for now'}),
@@ -24,7 +25,7 @@ function draw() {
   v = values();
   if (s.dark) root.dataset.theme = 'dark'; else delete root.dataset.theme;
   const put = (t) => t.replace(/\{\{(\w+)\}\}/g, (_, k) => v[k]);
-  for (const name of ['style', 'class', 'aria-label']) {
+  for (const name of ['style', 'class', 'aria-label', 'aria-expanded']) {
     for (const el of document.querySelectorAll('[data-b-' + name + ']')) {
       const next = put(el.getAttribute('data-b-' + name));
       if (el.getAttribute(name) !== next) el.setAttribute(name, next);
